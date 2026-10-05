@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCRESHUB · Minecraft 模组资源下载器</title>
+<meta name="description" content="MCRESHUB 是一站式 Minecraft 模组资源下载器：聚合 Modrinth、CurseForge、FTB 与插件中心，自动发现本地实例，中文搜索，一键安装。">
+<link rel="icon" href="favicon.ico">
+<meta name="theme-color" content="#0a0913">
+<link rel="stylesheet" href="assets/remixicon/remixicon.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="MCRESHUB 首页"><img src="favicon.ico" alt=""><span>MCRESHUB</span></a>
+    <nav class="links" aria-label="页面导航">
+      <a href="#features">特性</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="acts">
+      <a class="nav-gh" href="https://github.com/ShirokoABDS/mcreshub" target="_blank" rel="noopener"><i class="ri-github-fill"></i><span>GitHub</span></a>
+      <button class="icon-btn" id="themeBtn" aria-label="切换主题"><i class="ri-sun-line"></i></button>
+      <button class="icon-btn menu-only" id="menuBtn" aria-label="打开菜单"><i class="ri-menu-line"></i></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#features">特性</a>
+  <a href="#download">下载</a>
+  <a href="#faq">常见问题</a>
+  <a href="https://github.com/ShirokoABDS/mcreshub" target="_blank" rel="noopener"><i class="ri-github-fill"></i>GitHub 仓库</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="badge" data-rv><i class="ri-magic-line"></i>v1.0.0 · Windows x64 · 免费开源</div>
+      <h1 data-rv style="--d:.07s">MCRESHUB</h1>
+      <p class="tagline" data-rv style="--d:.14s">一站式 Minecraft 模组资源下载器</p>
+      <p class="sub" data-rv style="--d:.21s">聚合 Modrinth、CurseForge、FTB 与插件中心的资源，自动发现本地游戏实例，中文直接搜索，一键装入对应版本目录。</p>
+      <div class="cta" data-rv style="--d:.28s">
+        <a class="btn primary" href="https://shirokoabds.github.io/mcreshub/MCRESHUB-Setup-1.0.0.exe">
+          <span class="btn-main"><i class="ri-download-2-line"></i>下载安装包</span>
+          <span class="btn-sub">1.0.0 · 12.4 MB</span>
+        </a>
+        <a class="btn ghost" href="https://github.com/ShirokoABDS/mcreshub" target="_blank" rel="noopener"><i class="ri-github-fill"></i>GitHub 仓库</a>
+      </div>
+      <p class="hint" data-rv style="--d:.35s"><i class="ri-shield-check-line"></i>无需 Python 环境 · 免管理员安装 · 设置自动保留</p>
+    </div>
+
+    <div class="hero-visual" data-rv style="--d:.22s">
+      <div class="mock">
+        <div class="mock-bar">
+          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+          <span class="mock-title"><i class="ri-window-2-line"></i>MCRESHUB</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <span class="pill on"><i class="ri-compass-3-line"></i>Modrinth</span>
+            <span class="pill"><i class="ri-box-3-line"></i>CurseForge</span>
+            <span class="pill"><i class="ri-stack-line"></i>FTB</span>
+            <span class="pill"><i class="ri-plug-2-line"></i>插件中心</span>
+          </div>
+          <div class="mock-main">
+            <div class="mock-search"><i class="ri-search-line"></i><span>钠 · Sodium 汉化</span><i class="ri-filter-3-line"></i></div>
+            <div class="mock-cards">
+              <div class="mcard">
+                <span class="mico i1"><i class="ri-speed-line"></i></span>
+                <span class="mname">Sodium</span>
+                <span class="mmeta">1.21.4 · Fabric</span>
+                <span class="mini-btn">安装</span>
+              </div>
+              <div class="mcard">
+                <span class="mico i2"><i class="ri-book-2-line"></i></span>
+                <span class="mname">JEI</span>
+                <span class="mmeta">1.21.1 · NeoForge</span>
+                <span class="mini-btn done"><i class="ri-checkbox-circle-line"></i>已完成</span>
+              </div>
+              <div class="mcard">
+                <span class="mico i3"><i class="ri-rainbow-line"></i></span>
+                <span class="mname">Iris Shaders</span>
+                <span class="mmeta">1.21.4 · Fabric</span>
+                <span class="mini-btn prog"><span class="prog-t">下载中 68%</span><span class="prog-b"><i style="width:68%"></i></span></span>
+              </div>
+            </div>
+            <div class="mock-toast"><i class="ri-checkbox-circle-line"></i>下载完成：sodium-fabric-0.6.13.jar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="数据概览">
+    <div class="stat" data-rv><span class="num"><b data-count="4">0</b></span><span class="lbl">数据源</span></div>
+    <div class="stat" data-rv style="--d:.08s"><span class="num"><b data-count="25">0</b>+</span><span class="lbl">兼容 MC 版本</span></div>
+    <div class="stat" data-rv style="--d:.16s"><span class="num"><b data-count="6">0</b></span><span class="lbl">并发下载</span></div>
+    <div class="stat" data-rv style="--d:.24s"><span class="num"><b data-count="6">0</b></span><span class="lbl">主题配色</span></div>
+  </section>
+
+  <section class="features" id="features">
+    <h2 data-rv>为中文玩家打磨的<em>九大特性</em></h2>
+    <p class="sec-sub" data-rv style="--d:.08s">从搜索到安装，从单个模组到整个整合包，覆盖日常使用的完整链路</p>
+    <div class="fgrid">
+      <div class="fcard" data-rv><span class="fico"><i class="ri-global-line"></i></span><h3>多源聚合搜索</h3><p>Modrinth、CurseForge、FTB 与插件中心一处搜完，无需在多个网站间来回切换。</p></div>
+      <div class="fcard" data-rv style="--d:.06s"><span class="fico"><i class="ri-translate-2"></i></span><h3>中文直接搜索</h3><p>输入中文关键词即可匹配汉化资源与摘要，不必先查英文名再搜索。</p></div>
+      <div class="fcard" data-rv style="--d:.12s"><span class="fico"><i class="ri-hard-drive-3-line"></i></span><h3>本地实例发现</h3><p>自动扫描 .minecraft 与主流启动器目录，识别游戏版本与加载器组合。</p></div>
+      <div class="fcard" data-rv style="--d:.18s"><span class="fico"><i class="ri-download-cloud-2-line"></i></span><h3>一键安装</h3><p>自动挑选兼容版本，直接装入对应实例的 mods 与资源目录，无需手动搬运。</p></div>
+      <div class="fcard" data-rv style="--d:.24s"><span class="fico"><i class="ri-checkbox-multiple-line"></i></span><h3>批量下载</h3><p>多选资源统一入队，可一次装入多个版本目录或默认下载目录。</p></div>
+      <div class="fcard" data-rv style="--d:.30s"><span class="fico"><i class="ri-refresh-line"></i></span><h3>模组更新检查</h3><p>按文件哈希识别已装模组，一键比对最新版本并批量更新，不再逐个翻网页。</p></div>
+      <div class="fcard" data-rv style="--d:.36s"><span class="fico"><i class="ri-inbox-unarchive-line"></i></span><h3>整合包导入</h3><p>解析 Modrinth .mrpack 与 CurseForge 清单，批量拉取全部文件到目标实例。</p></div>
+      <div class="fcard" data-rv style="--d:.42s"><span class="fico"><i class="ri-links-line"></i></span><h3>前置模组视图</h3><p>详情页列出必需与可选依赖，点击即可查看前置并顺手装好。</p></div>
+      <div class="fcard" data-rv style="--d:.48s"><span class="fico"><i class="ri-palette-line"></i></span><h3>个性化界面</h3><p>六套主题配色、深浅模式、自定义背景与毛玻璃浓度，界面随你调整。</p></div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <h2 data-rv>立即下载</h2>
+    <div class="dpanel" data-rv style="--d:.08s">
+      <div class="dleft">
+        <span class="dico"><i class="ri-windows-line"></i></span>
+        <div>
+          <h3>MCRESHUB for Windows</h3>
+          <div class="dchips"><span>v1.0.0</span><span>12.4 MB</span><span>x64</span><span>免管理员</span></div>
+        </div>
+      </div>
+      <div class="dbtns">
+        <a class="btn primary" href="https://shirokoabds.github.io/mcreshub/MCRESHUB-Setup-1.0.0.exe"><i class="ri-download-2-line"></i>下载安装包</a>
+        <a class="btn ghost" href="https://github.com/ShirokoABDS/mcreshub" target="_blank" rel="noopener"><i class="ri-git-repository-line"></i>查看源码</a>
+      </div>
+    </div>
+    <ul class="dreq">
+      <li data-rv style="--d:.10s"><i class="ri-windows-line"></i>Windows 10 / 11 64 位</li>
+      <li data-rv style="--d:.16s"><i class="ri-information-line"></i>需要 WebView2 运行时，Win11 与已装 Edge 的系统一般自带</li>
+      <li data-rv style="--d:.22s"><i class="ri-shield-check-line"></i>无需安装 Python，全部依赖已内置</li>
+      <li data-rv style="--d:.28s"><i class="ri-settings-3-line"></i>设置保存在程序目录 config.json，升级覆盖安装自动保留</li>
+    </ul>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-rv>常见问题</h2>
+    <details data-rv><summary><i class="ri-question-line"></i>需要安装 Python 吗？<i class="ri-arrow-right-s-line"></i></summary><div class="wrap"><p>不需要。安装包内置完整运行时与全部依赖，安装完成即可使用。</p></div></details>
+    <details data-rv style="--d:.06s"><summary><i class="ri-question-line"></i>安装包被浏览器或系统拦截？<i class="ri-arrow-right-s-line"></i></summary><div class="wrap"><p>程序未做代码签名，SmartScreen 可能弹出提示，选择「仍要运行」即可。也可前往 GitHub 查看源码后自行构建。</p></div></details>
+    <details data-rv style="--d:.12s"><summary><i class="ri-question-line"></i>我的设置存在哪里？升级会丢吗？<i class="ri-arrow-right-s-line"></i></summary><div class="wrap"><p>全部设置保存在程序目录下的 config.json。升级时直接运行新版安装包覆盖安装，设置与自定义目录都会保留。</p></div></details>
+    <details data-rv style="--d:.18s"><summary><i class="ri-question-line"></i>支持哪些启动器？<i class="ri-arrow-right-s-line"></i></summary><div class="wrap"><p>官方启动器、CurseForge、Prism、MultiMC、ATLauncher、XMCL 等实例目录均可自动发现，也可以在设置中手动添加任意目录。</p></div></details>
+    <details data-rv style="--d:.24s"><summary><i class="ri-question-line"></i>完全免费吗？<i class="ri-arrow-right-s-line"></i></summary><div class="wrap"><p>是。源代码在 GitHub 公开，欢迎反馈问题与提交建议。</p></div></details>
+  </section>
+</main>
+
+<footer>
+  <div class="fbrand"><img src="favicon.ico" alt=""><span>MCRESHUB</span></div>
+  <p class="flinks"><a href="https://github.com/ShirokoABDS/mcreshub" target="_blank" rel="noopener"><i class="ri-git-repository-line"></i>GitHub 仓库</a></p>
+  <p class="flegal">本项目与 Mojang Studios 及 Microsoft 无从属关系，Minecraft 是 Mojang Studios 的商标。</p>
+  <p class="fcopy">© <span id="yr">2026</span> ShirokoABDS</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
