@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCRESHUB</title>
+<link rel="stylesheet" href="/static/style.css?v=15">
+</head>
+<body>
+
+<div class="bg"><img id="bg" alt=""></div>
+
+<header class="topbar glass">
+  <div class="brand">MCRESHUB</div>
+  <div class="searchwrap">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" placeholder="搜索模组 / 整合包 / 光影 / 插件，支持中文…" autocomplete="off">
+  </div>
+  <button id="goBtn" class="btn sm">搜索</button>
+  <div id="srcs" class="srcs"></div>
+  <div class="dd" id="ddType"></div>
+  <div class="dd" id="ddVer"></div>
+  <div class="dd" id="ddLoader"></div>
+  <button id="dlBtn" class="ibtn" title="下载管理">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+    <span id="dlBadge" class="badge hidden">0</span>
+  </button>
+  <button id="launchBtn" class="ibtn" title="下载启动器">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v9"/></svg>
+  </button>
+  <button id="modeBtn" class="ibtn" title="切换深浅色">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
+  <button id="linksBtn" class="ibtn" title="友情链接">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+  </button>
+  <button id="updBtn" class="ibtn" title="检查模组更新">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+  </button>
+  <button id="packBtn" class="ibtn" title="导入整合包清单">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M7 9l5 5 5-5"/><path d="M4 17l1.2 3 1.2-3"/><path d="M11 17l1.2 3 1.2-3"/><path d="M18 17l1.2 3 1.2-3"/></svg>
+  </button>
+  <button id="batchBtn" class="ibtn" title="批量下载模式">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.2 1.2L7.5 5.4"/><path d="M4 12.5l1.2 1.2 2.3-2.3"/><path d="M4 18.5l1.2 1.2 2.3-2.3"/><path d="M11 6h10M11 12h10M11 18h10"/></svg>
+  </button>
+  <button id="setBtn" class="ibtn" title="设置">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h4M12 16h8"/><circle cx="15" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg>
+  </button>
+</header>
+
+<main>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty hidden">换个关键词试试，或切换其他资源站</div>
+  <div id="moreWrap"><button id="more" class="btn ghost hidden">加载更多</button></div>
+</main>
+
+<div id="batchBar" class="glass hidden">
+  <span id="batchCount">已选 0</span>
+  <div class="dd" id="ddBatch"></div>
+  <button id="batchGo" class="btn sm" disabled>开始下载</button>
+  <button id="batchExp" class="btn ghost sm">导出清单</button>
+  <button id="batchClear" class="btn ghost sm">取消选择</button>
+</div>
+
+<div id="loading" class="overlay hidden">
+  <div class="loader"></div>
+  <div class="ldtext">正在加载…</div>
+  <button id="loadCancel" class="btn ghost sm hidden">取消加载</button>
+</div>
+
+<div id="modal" class="overlay hidden">
+  <div class="panel glass">
+    <button class="close" id="mClose" title="关闭">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div id="ddInstMenu" class="dd-menu glass hidden ddinstmenu"></div>
+
+<div id="setm" class="overlay hidden">
+  <div class="panel small glass">
+    <button class="close" id="setmClose" title="关闭">×</button>
+    <h2>设置</h2>
+    <div class="mform">
+      <label>界面配色</label>
+      <div id="themeRow" class="swatches"></div>
+      <label>下载保存目录</label>
+      <div class="dirrow">
+        <input id="cfgDir" placeholder="默认：用户目录/Downloads/MC资源下载">
+        <button id="pickDir" class="btn ghost sm hidden">浏览</button>
+      </div>
+      <label>下载并发数 <span id="concVal">3</span></label>
+      <input type="range" id="cfgConc" min="1" max="6" step="1" value="3">
+      <label>本地游戏版本<span class="hint">（启动时自动扫描各启动器的 .minecraft；下载时可一键装入）</span></label>
+      <div id="instList" class="vlist instlist"></div>
+      <div class="dirrow">
+        <input id="cfgMcDir" placeholder="手动添加 .minecraft 或实例目录">
+        <button id="pickMcDir" class="btn ghost sm hidden">浏览</button>
+        <button id="addMcDir" class="btn ghost sm">添加</button>
+        <button id="rescanBtn" class="btn ghost sm">重新扫描</button>
+      </div>
+      <label>背景来源</label>
+      <div class="radiogroup">
+        <label><input type="radio" name="bgSrc" value="api" id="bgApi"> API 获取 (yppp.net)</label>
+        <label><input type="radio" name="bgSrc" value="local" id="bgLocal"> 本地图片</label>
+      </div>
+      <div id="bgLocalRow" class="dirrow hidden">
+        <input id="cfgBgLocal" placeholder="选择本地背景图片" readonly>
+        <button id="pickBg" class="btn ghost sm">浏览</button>
+      </div>
+      <label>背景遮罩透明度 <span id="maskVal">40%</span></label>
+      <input type="range" id="cfgMask" min="0" max="100" step="5" value="40">
+      <label>背景模糊度 <span id="blurVal">40px</span></label>
+      <input type="range" id="cfgBlur" min="0" max="100" step="5" value="40">
+      <button id="cfgSave" class="btn mform-btn">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<div id="pickm" class="overlay hidden">
+  <div class="panel small glass">
+    <button class="close" id="pickClose" title="关闭">×</button>
+    <h2 id="pickTitle"></h2>
+    <div id="pickBody" class="pickbody"></div>
+  </div>
+</div>
+
+<div id="updm" class="overlay hidden">
+  <div class="panel small glass">
+    <button class="close" id="updClose" title="关闭">×</button>
+    <h2>检查模组更新</h2>
+    <div class="mform">
+      <label>选择要检查的本地版本</label>
+      <div class="dd" id="ddUpdInst"></div>
+      <button id="updGo" class="btn mform-btn">开始检查</button>
+      <div id="updList" class="vlist instlist"></div>
+      <div class="dirrow">
+        <button id="updAll" class="btn ghost sm hidden">全选 / 取消</button>
+        <button id="updRun" class="btn sm hidden">更新所选</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="packm" class="overlay hidden">
+  <div class="panel small glass">
+    <button class="close" id="packClose" title="关闭">×</button>
+    <h2>导入整合包清单</h2>
+    <div class="mform">
+      <label>清单文件<span class="hint">（Modrinth .mrpack 或 CurseForge manifest.json）</span></label>
+      <div class="dirrow">
+        <input id="packFile" placeholder="选择或粘贴清单文件路径">
+        <button id="packPick" class="btn ghost sm hidden">浏览</button>
+      </div>
+      <label>下载位置</label>
+      <div class="dd" id="ddPackInst"></div>
+      <div id="packInfo" class="hint" style="min-height:18px"></div>
+      <button id="packGo" class="btn mform-btn" disabled>开始导入</button>
+    </div>
+  </div>
+</div>
+
+<div id="dmask" class="overlay hidden"></div>
+<aside id="drawer" class="drawer glass">
+  <div class="dhead">
+    <h3>下载管理</h3>
+    <button id="dlClear" class="btn ghost sm">清除已完成</button>
+    <button id="dlClose" class="ibtn" title="关闭">×</button>
+  </div>
+  <div id="dlList" class="jobs"></div>
+  <div id="dlDir" class="dfoot"></div>
+</aside>
+
+<div id="toast"></div>
+<script src="/static/app.js?v=13"></script>
+</body>
+</html>
